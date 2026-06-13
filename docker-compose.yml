@@ -1,0 +1,13 @@
+services:
+  shiftbox:
+    build: .
+    image: shiftbox:latest
+    container_name: shiftbox
+    restart: unless-stopped
+    ports:
+      - "${SHIFTBOX_PORT:-8099}:8099"
+    volumes:
+      - "${HOST_DATA_DIR:-./shiftbox-data}:/data"
+    environment:
+      SHIFTBOX_DATA: /data
+      SHIFTBOX_PORT: 8099
